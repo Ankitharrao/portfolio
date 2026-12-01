@@ -1,0 +1,379 @@
+@import "tailwindcss";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* ── Fonts (self-hosted, Fontshare ITF Free Font License) ── */
+@font-face {
+  font-family: "Zodiak";
+  src: url("/fonts/zodiak-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zodiak";
+  src: url("/fonts/zodiak-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Zodiak";
+  src: url("/fonts/zodiak-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/switzer-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/switzer-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Switzer";
+  src: url("/fonts/switzer-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Design tokens ───────────────────────────────────────── */
+@theme {
+  /* Palette.
+     - ink dominates; type is warm white
+     - accent (electric lime) marks everything interactive or live:
+       links on hover, focus, the moving pulse, selected states
+     - signal (orange) is reserved for failures in the diagrams */
+  --color-ink: #0a0a0c;
+  --color-surface: #141418;
+  --color-raised: #1c1c22;
+  --color-accent: #c8ff3d;
+  --color-signal: #ff5a1f;
+  --color-ivory: #f3f0ea;
+  --color-mist: #8e8c95;
+  --color-line: rgb(243 240 234 / 0.09);
+  --color-line-strong: rgb(243 240 234 / 0.17);
+
+  --font-display: "Zodiak", ui-serif, Georgia, serif;
+  --font-sans: "Switzer", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --text-display: clamp(3.25rem, 9.5vw, 8rem);
+  --text-display--line-height: 0.95;
+  --text-section: clamp(2.75rem, 6.5vw, 5.75rem);
+  --text-section--line-height: 0.95;
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* No programming ligatures: "===" must read as three characters */
+  code,
+  pre,
+  .font-mono {
+    font-variant-ligatures: none;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (hover: none) {
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+}
+
+/* ── Components ──────────────────────────────────────────── */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  /* Margin-annotation label: "02 / SELECTED WORK" */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mist);
+  }
+
+  /* Underline that draws in on hover (links in running text and CTAs) */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 250ms var(--ease-out-strong);
+    padding-bottom: 1px;
+  }
+  .link-quiet {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 200ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-draw:hover {
+      background-size: 100% 1px;
+    }
+    .link-quiet:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .prose-body > p + p {
+    margin-top: 1.1em;
+  }
+
+  /* Faint engineering-drawing grid on diagram panels */
+  .grid-paper {
+    background-color: var(--color-surface);
+    background-image:
+      linear-gradient(rgb(243 240 234 / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(243 240 234 / 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Diagram nodes that link to source */
+  .diagram-link rect {
+    transition: stroke 200ms var(--ease-out-strong);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .diagram-link:hover rect {
+      stroke: var(--color-accent);
+    }
+  }
+  .diagram-link:focus-visible {
+    outline: none;
+  }
+  .diagram-link:focus-visible rect {
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+  }
+
+  .escrow-state:focus-visible rect {
+    stroke: var(--color-accent);
+    stroke-width: 2.5;
+  }
+
+  .press {
+    transition: transform 160ms var(--ease-out-strong);
+  }
+  .press:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ── Marquee ─────────────────────────────────────────────── */
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ── Cursor pet ──────────────────────────────────────────── */
+.pet svg {
+  display: block;
+}
+.pet-body,
+.pet-foot,
+.pet-eyes,
+.pet-closed,
+.pet-z,
+.pet-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.pet-body {
+  transform-origin: 50% 100%;
+}
+.pet-closed,
+.pet-z {
+  opacity: 0;
+}
+
+/* walking: feet alternate, body bobs */
+.pet--walk .pet-body {
+  animation: pet-bob 0.32s ease-in-out infinite alternate;
+}
+.pet--walk .pet-foot--a {
+  animation: pet-step 0.32s ease-in-out infinite alternate;
+}
+.pet--walk .pet-foot--b {
+  animation: pet-step 0.32s ease-in-out infinite alternate-reverse;
+}
+@keyframes pet-bob {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-2px) rotate(3deg); }
+}
+@keyframes pet-step {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2.5px); }
+}
+
+/* idle: breathe and blink */
+.pet--idle .pet-body {
+  animation: pet-breathe 2.4s ease-in-out infinite;
+}
+.pet--idle .pet-eyes {
+  animation: pet-blink 4.2s infinite;
+}
+.pet--idle .pet-bulb {
+  animation: pet-glow 2.4s ease-in-out infinite;
+}
+@keyframes pet-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.03, 0.97); }
+}
+@keyframes pet-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes pet-glow {
+  0%, 100% { fill: #f3f0ea; }
+  50% { fill: #c8ff3d; }
+}
+
+/* sleeping: eyes closed, slow breathing, floating z */
+.pet--sleep .pet-eyes {
+  opacity: 0;
+}
+.pet--sleep .pet-closed {
+  opacity: 1;
+}
+.pet--sleep .pet-body {
+  animation: pet-breathe 3.6s ease-in-out infinite;
+}
+.pet--sleep .pet-z {
+  animation: pet-z 2.6s ease-out infinite;
+}
+@keyframes pet-z {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.7); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(6px, -12px) scale(1.2); }
+}
+
+/* hop on click */
+.pet--hop {
+  animation: pet-hop 0.42s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes pet-hop {
+  0% { transform: translateY(0) scale(1.08, 0.9); }
+  40% { transform: translateY(-14px) scale(0.94, 1.06); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* ── Page transitions (React <ViewTransition>) ───────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out-strong);
+}
+::view-transition-group(*) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Print (résumé page) ─────────────────────────────────── */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .resume,
+  .resume * {
+    color: #111 !important;
+    border-color: #d4d4d4 !important;
+  }
+  .resume a {
+    text-decoration: none !important;
+  }
+  @page {
+    margin: 14mm;
+  }
+}

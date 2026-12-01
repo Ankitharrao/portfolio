@@ -1,0 +1,40 @@
+{
+  "name": "ankitha-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build && cp build/client/__spa-fallback.html build/client/404.html",
+    "typecheck": "react-router typegen && tsc",
+    "screenshots": "node scripts/screenshots.mjs screenshots",
+    "check": "npm run typecheck && npm run build && mkdir -p screenshots && npm run screenshots",
+    "og": "node scripts/og-images.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@react-router/node": "^8.5.3",
+    "@react-three/fiber": "^9.8.2",
+    "isbot": "^5.2.5",
+    "lucide-react": "^1.85.0",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@react-router/dev": "^8.5.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
+  }
+}
