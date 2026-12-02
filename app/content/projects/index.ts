@@ -1,12 +1,15 @@
 import { assistiveNavigation } from "./assistive-navigation";
+import { eqPlayer } from "./eq-player";
 import { freelock } from "./freelock";
 import { issueToPr } from "./issue-to-pr";
 import { notificationService } from "./notification-service";
+import { voicebloom } from "./voicebloom";
 
 /** Order is presentation order. */
-export const projects = [notificationService, issueToPr, assistiveNavigation, freelock];
+export const projects = [notificationService, issueToPr, assistiveNavigation, eqPlayer, voicebloom, freelock];
 
 export const featuredProjects = projects.filter((p) => p.featured);
+export const otherProjects = projects.filter((p) => !p.featured);
 
 export function getProject(slug: string | undefined) {
   return projects.find((p) => p.slug === slug);

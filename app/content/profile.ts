@@ -22,7 +22,7 @@ export const profile = {
 // DRAFT — for Ankitha to edit in her own words.
 export const about = [
   "I'm a final-year computer science student at Sahyadri College of Engineering & Management in Mangalore. Most of what I build is backend: services, pipelines and the tooling around them.",
-  "I like to design before I build. My notification service has a design document alongside the code — requirements, capacity estimates and six failure scenarios. Beyond backend, I've built a computer-vision navigation aid that became an accepted conference paper, and an AI agent that opens pull requests.",
+  "I like to design before I build. My notification service has a design document alongside the code — requirements, capacity estimates and six failure scenarios. Beyond backend, I've built a computer-vision navigation aid that became an accepted conference paper, an AI agent that opens pull requests, and two Flutter apps: a music player whose equalizer drives Android's native audio effect, and a picture-card app that speaks for children who can't.",
 ];
 
 export const aboutFacts: { value: string; label: string; source: Source; href?: string }[] = [

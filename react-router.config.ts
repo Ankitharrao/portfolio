@@ -4,8 +4,10 @@ import type { Config } from "@react-router/dev/config";
 // served from Vercel's CDN. No runtime server.
 const caseStudies = [
   "notification-service",
+  "eq-player",
   "issue-to-pr",
   "assistive-navigation",
+  "voicebloom",
   "freelock",
 ];
 

@@ -12,7 +12,7 @@ import { chromium } from "@playwright/test";
 const out = process.argv[2] ?? "screenshots";
 const root = new URL("../build/client/", import.meta.url).pathname;
 const BASE = "http://portfolio.test";
-const routes = ["/", "/work/notification-service", "/work/issue-to-pr", "/work/assistive-navigation", "/work/freelock", "/resume"];
+const routes = ["/", "/work/notification-service", "/work/eq-player", "/work/issue-to-pr", "/work/assistive-navigation", "/work/voicebloom", "/work/freelock", "/resume"];
 const sizes = [
   { name: "desktop", width: 1440, height: 900 },
   { name: "phone", width: 390, height: 844 },

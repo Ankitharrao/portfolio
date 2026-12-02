@@ -3,6 +3,7 @@ import { ViewTransition } from "react";
 import { Link } from "react-router";
 
 import { AgentLoop } from "~/components/diagrams/AgentLoop";
+import { EqualizerDiagram } from "~/components/diagrams/EqualizerDiagram";
 import { NotificationFlow } from "~/components/diagrams/NotificationFlow";
 import { TiltCard } from "~/components/effects/TiltCard";
 import { SectionLabel, SourceTag } from "~/components/ui/primitives";
@@ -26,7 +27,13 @@ function Visual({ project }: { project: Project }) {
   return (
     <div className="grid-paper grid h-full place-items-center p-6 sm:p-8">
       <div className="w-full transition-transform duration-700 ease-[var(--ease-out-strong)] group-hover/tilt:scale-[1.04]">
-        {project.diagram === "notification" ? <NotificationFlow preview /> : <AgentLoop preview />}
+        {project.diagram === "notification" ? (
+          <NotificationFlow preview />
+        ) : project.diagram === "equalizer" ? (
+          <EqualizerDiagram preview />
+        ) : (
+          <AgentLoop preview />
+        )}
       </div>
     </div>
   );

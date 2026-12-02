@@ -43,6 +43,25 @@ const projects = [
     ],
   },
   {
+    name: "EQ Player — Flutter Music Player with Equalizer",
+    meta: "Flutter, Dart, just_audio, Kotlin platform channel, Android · 2026",
+    href: "/work/eq-player",
+    bullets: [
+      "Built a Flutter music player whose three-band equalizer drives Android's native Equalizer effect in real time, mapping the device's hardware bands to sliders by centre frequency so it holds on any band count.",
+      "Traced a slider-drag crackle by comparing four gain-write strategies on a physical device and shipped write-on-release; found and fixed just_audio silently detaching the equalizer on audio-session changes.",
+      "Added persistent device-track picking through a Kotlin platform channel and unit-tested audio-focus rules (calls, other apps, headphone unplug); 25 widget and unit tests.",
+    ],
+  },
+  {
+    name: "VoiceBloom — Picture Communication App",
+    meta: "Flutter, Dart, flutter_tts, image_picker · 2025 – 2026",
+    href: "/work/voicebloom",
+    bullets: [
+      "Built a Flutter AAC app that speaks for non-speaking children: picture cards across 12 categories with spoken Yes / No sentences, caregiver photo cards, voice settings and screen-reader support.",
+      "Refactored twelve copy-pasted category pages into a single data file and generic page, with 41 unit and widget tests.",
+    ],
+  },
+  {
     name: "FreeLock — Escrow Smart Contract",
     meta: "Solidity, Hardhat, Sepolia · 2026",
     href: "/work/freelock",
@@ -58,7 +77,7 @@ const skills = [
   ["Data & messaging", "PostgreSQL, Redis, MongoDB, Kafka"],
   ["Infrastructure", "Docker, AWS SES, GitHub Actions"],
   ["Computer vision", "YOLOv8, MiDaS, PyTorch, OpenCV"],
-  ["Other", "React, Flutter"],
+  ["Frontend & mobile", "Flutter, React"],
 ];
 
 function H({ children }: { children: React.ReactNode }) {

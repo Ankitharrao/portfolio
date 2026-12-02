@@ -44,7 +44,7 @@ export interface Evidence {
   note?: string;
 }
 
-export type DiagramKind = "notification" | "agent" | "vision" | "escrow";
+export type DiagramKind = "notification" | "agent" | "vision" | "escrow" | "equalizer" | "aac";
 
 export interface Project {
   slug: string;

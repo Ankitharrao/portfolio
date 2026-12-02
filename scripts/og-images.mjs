@@ -13,7 +13,7 @@ const pages = [
     file: "home",
     kicker: "Software engineer · Backend & distributed systems",
     title: "Ankitha R Rao",
-    sub: "Case studies: a Kafka notification service, an LLM issue-to-PR agent, an assistive vision system.",
+    sub: "Case studies: a Kafka notification service, an LLM issue-to-PR agent, an assistive vision system, Flutter apps.",
     big: true,
   },
   {
@@ -21,6 +21,12 @@ const pages = [
     kicker: "Backend · Distributed systems",
     title: "Distributed Notification Service",
     sub: "Kafka, Redis token bucket, retries and dead letters — and a live demo you can try to break.",
+  },
+  {
+    file: "eq-player",
+    kicker: "Mobile frontend · Flutter",
+    title: "EQ Player",
+    sub: "A Flutter music player whose equalizer drives Android's native audio effect in real time.",
   },
   {
     file: "issue-to-pr",
@@ -33,6 +39,12 @@ const pages = [
     kicker: "Computer vision · Research",
     title: "Assistive Navigation",
     sub: "YOLOv8n + MiDaS on a Raspberry Pi 4. Paper accepted at CISC-2026.",
+  },
+  {
+    file: "voicebloom",
+    kicker: "Mobile frontend · Flutter · Accessibility",
+    title: "VoiceBloom",
+    sub: "A picture-card app that speaks for children who can't — tap a card, say a sentence.",
   },
   {
     file: "freelock",

@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import { TiltCard } from "~/components/effects/TiltCard";
 import { ExternalLink, SectionLabel, SourceTag } from "~/components/ui/primitives";
 import { about, aboutFacts, profile, recognition } from "~/content/profile";
-import { archive, getProject } from "~/content/projects";
+import { archive, otherProjects } from "~/content/projects";
 
 /** Shared section frame: margin label in columns 1–2, content from column 3. */
 function Frame({
@@ -38,29 +38,35 @@ function Frame({
   );
 }
 
+const alsoBuiltCta: Record<string, string> = {
+  voicebloom: "Try the talking cards",
+  freelock: "See the state machine",
+};
+
 export function AlsoBuilt() {
-  const freelock = getProject("freelock")!;
   return (
     <Frame id="also-built" index="02" label="Also built" title={<>Smaller <em className="text-accent">projects.</em></>}>
-      <TiltCard className="max-w-3xl" max={5}>
-        <Link
-          to={`/work/${freelock.slug}`}
-          data-cursor="View"
-          className="block rounded-2xl border border-line bg-surface p-6 transition-colors duration-200 hover:border-line-strong sm:p-10"
-        >
-          <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h3 className="text-4xl tracking-[-0.03em] sm:text-5xl">{freelock.title}</h3>
-            <span className="label">{freelock.kicker}</span>
-          </div>
-          <p className="mt-4 max-w-[52ch] text-lg text-mist">{freelock.summary}</p>
-          <p className="mt-6 inline-flex items-center gap-2 text-[0.9375rem] text-accent">
-            See the state machine
-            <ArrowRight className="size-4" aria-hidden />
-          </p>
-        </Link>
-      </TiltCard>
+      <div className="grid max-w-5xl gap-6 md:grid-cols-2">
+        {otherProjects.map((p) => (
+          <TiltCard key={p.slug} max={5} className="h-full">
+            <Link
+              to={`/work/${p.slug}`}
+              data-cursor="View"
+              className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors duration-200 hover:border-line-strong sm:p-10"
+            >
+              <span className="label">{p.kicker}</span>
+              <h3 className="mt-4 text-4xl tracking-[-0.03em] sm:text-5xl">{p.title}</h3>
+              <p className="mt-4 flex-1 text-lg text-mist">{p.summary}</p>
+              <p className="mt-6 inline-flex items-center gap-2 text-[0.9375rem] text-accent">
+                {alsoBuiltCta[p.slug] ?? "Read the case study"}
+                <ArrowRight className="size-4" aria-hidden />
+              </p>
+            </Link>
+          </TiltCard>
+        ))}
+      </div>
 
-      <ul className="mt-10 max-w-3xl divide-y divide-line border-y border-line">
+      <ul className="mt-10 max-w-5xl divide-y divide-line border-y border-line">
         {archive.map((a) => (
           <li key={a.title} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6">
             <span className="font-mono text-xs text-mist tabular-nums">{a.year}</span>
