@@ -115,7 +115,7 @@ export default function Resume() {
             <div className="flex flex-col justify-between gap-1 sm:flex-row">
               <div>
                 <p className="font-medium">Sahyadri College of Engineering &amp; Management, Mangalore</p>
-                <p className="text-mist">Bachelor of Engineering in Computer Science · CGPA 9.48 / 10</p>
+                <p className="text-mist">Bachelor of Engineering in Computer Science · CGPA 9.43 / 10</p>
               </div>
               <p className="font-mono text-xs text-mist">Aug 2023 – Jun 2027</p>
             </div>

@@ -26,7 +26,7 @@ export const about = [
 ];
 
 export const aboutFacts: { value: string; label: string; source: Source; href?: string }[] = [
-  { value: "9.48", label: "CGPA out of 10", source: "self" },
+  { value: "9.43", label: "CGPA out of 10", source: "self" },
   {
     value: "537",
     label: "LeetCode problems solved · 67 Hard · mostly C++",
